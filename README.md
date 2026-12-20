@@ -1,6 +1,6 @@
 # k-mail-inline
 
-K0535 · 内嵌资源关联 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0535 · 内嵌资源关联 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 2392 内嵌 MIME 资源 cid: 关联解析：规范化 Content-ID 尖括号并匹配 HTML 内嵌资源表与允许 MIME 白名单。
 
@@ -11,7 +11,7 @@ RFC 2392 内嵌 MIME 资源 cid: 关联解析：规范化 Content-ID 尖括号�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mail_inline;`：
 
 ```sh
-k add kense-labs/k-mail-inline --version "^0.1.0"
+k add kense-labs/k-mail-inline --version "^0.1.1"
 k lock
 k audit
 ```
