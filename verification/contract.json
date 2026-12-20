@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 2392 内嵌 MIME 资源 cid: 关联解析：规范化 Content-ID 尖括号并匹配 HTML 内嵌资源表与允许 MIME 白名单。",
+  "domain": "带 cid: 前缀引用、存在与缺失内嵌资源、安全图像 MIME 与高危脚本 MIME 拦截组合。",
+  "mutant": [
+    "!core::safe_inline_mime(mime)",
+    "core::safe_inline_mime(mime)"
+  ]
+}
