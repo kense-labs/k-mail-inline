@@ -20,5 +20,15 @@ fn main() {
     // 03: resolve part index 2
     let r2 = mail_inline::resolve_cid(parts, "cid:banner@k.io", mime);
     assert(r2.ok && r2.part_index == 2 && mime[..] == "image/webp");
+    // diagnostic coverage
+    assert(mail_inline::inline_diagnostic(0) == "ok");
+    assert(mail_inline::inline_diagnostic(1) == "invalid_cid_uri");
+    assert(mail_inline::inline_diagnostic(2) == "cid_part_not_found");
+    assert(mail_inline::inline_diagnostic(3) == "unsafe_inline_mime_type");
+    assert(mail_inline::inline_diagnostic(99) == "unknown_inline_error");
+    assert(mail_inline::inline_diagnostic(-1) == "unknown_inline_error");
+    // edge coverage
+    let e4 = mail_inline::resolve_cid(parts, "cid:<>", keep);
+    assert(!e4.ok && e4.rc == 1);
     print("E2E OK");
 }
