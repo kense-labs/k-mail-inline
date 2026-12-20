@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_inline_core;
 import std;
 
 fn strip_angles(s: const u8[:]) -> const u8[:] {

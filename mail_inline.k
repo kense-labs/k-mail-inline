@@ -1,6 +1,6 @@
 namespace mail_inline;
 import std;
-import .internal.core;
+import .internal.mail_inline_core;
 
 struct CidResolution {
     ok:         bool = false,
@@ -21,7 +21,7 @@ fn resolve_cid(parts: const u8[:], cid_uri: const u8[:], mime_out: u8[>..]&) -> 
     if cid_uri.len <= 4 || cid_uri[..4] != "cid:" {
         return CidResolution { ok: false, rc: 1, .. };
     }
-    let want = core::strip_angles(cid_uri[4..]);
+    let want = mail_inline_core::strip_angles(cid_uri[4..]);
     if want.len == 0 {
         return CidResolution { ok: false, rc: 1, .. };
     }
@@ -34,10 +34,10 @@ fn resolve_cid(parts: const u8[:], cid_uri: const u8[:], mime_out: u8[>..]&) -> 
                 var bar: i64 = -1;
                 for j in line.len { if line[j] == 124 { bar = j; break; } }
                 if bar > 0 && bar + 1 < line.len {
-                    let cid = core::strip_angles(line[..bar]);
+                    let cid = mail_inline_core::strip_angles(line[..bar]);
                     let mime = line[bar + 1..];
                     if cid == want {
-                        if !core::safe_inline_mime(mime) {
+                        if !mail_inline_core::safe_inline_mime(mime) {
                             return CidResolution { ok: false, rc: 3, part_index: p_idx };
                         }
                         mime_out.clear();
