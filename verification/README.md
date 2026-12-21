@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `9dbd0b0a7035c72bd0a70b11aace387d5ba75c9c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `de67d3a32faae46e1fd9e071ef01053ecb13faaf`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 2392 内嵌 MIME 资源 cid: 关联解析：规范化 Content-ID 尖括号并匹配 HTML 内嵌资源表与允许 MIME 白名单。
 - [独立判据及枚举](model.k) 生成 7 个观察值，期望为真的有 3 个，为假的有 4 个。
 - 输入边界为带 cid: 前缀引用、存在与缺失内嵌资源、安全图像 MIME 与高危脚本 MIME 拦截组合。
