@@ -8,7 +8,7 @@ struct CidResolution {
     part_index: i64  = -1,
 }
 
-fn inline_diagnostic(rc: i64) -> const u8[:] {
+inline fn inline_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_cid_uri"; }
     if rc == 2 { return "cid_part_not_found"; }
@@ -17,7 +17,7 @@ fn inline_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Parts table: "content_id|mime_type\n" (content_id may be wrapped in <...>)
-fn resolve_cid(parts: const u8[:], cid_uri: const u8[:], mime_out: u8[>..]&) -> CidResolution {
+inline fn resolve_cid(parts: const u8[:], cid_uri: const u8[:], mime_out: u8[>..]&) -> CidResolution {
     if cid_uri.len <= 4 || cid_uri[..4] != "cid:" {
         return CidResolution { ok: false, rc: 1, .. };
     }
